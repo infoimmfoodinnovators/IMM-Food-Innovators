@@ -605,9 +605,9 @@
     } else if (subjectParam === 'SampleKit') {
       if (inquirySelect) inquirySelect.value = 'Bulk Order';
       const volumeSelect = document.getElementById('contact_volume') || document.getElementById('index_volume');
-      if (volumeSelect) volumeSelect.value = 'Free B2B Sample Kit (500g-2kg)';
+      if (volumeSelect) volumeSelect.value = 'Paid B2B Sample Kit (500g-2kg)';
       if (messageArea && !messageArea.value) {
-        messageArea.value = 'Inquiry: Requesting Free B2B Sample Kit (500g-2kg trial sample pack) for laboratory QA testing & product formulation evaluation.';
+        messageArea.value = 'Inquiry: Requesting Paid B2B Sample Kit (500g-2kg trial sample pack) for laboratory QA testing & product formulation evaluation.';
       }
     }
   }
