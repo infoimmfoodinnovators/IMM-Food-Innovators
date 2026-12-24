@@ -424,12 +424,9 @@
 
     <script src="data/company.js?v=31.1"></script>
     <script src="data/products.js?v=31.0"></script>
-    <script src="js/main.js?v=32.0"></script>
+    <script src="js/main.js?v=32.1"></script>
     <script>
-        const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('contactFormPage');
-            const successMsg = document.getElementById('contactPageSuccess');
             const productSelect = document.getElementById('contact_product');
 
             // Auto-select product from URL query parameter if present (e.g. contact.html?product=Banana)
@@ -443,56 +440,6 @@
                         break;
                     }
                 }
-            }
-
-            if (form && successMsg) {
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const submitBtn = form.querySelector('button[type="submit"]');
-                    const origText = submitBtn.textContent;
-                    submitBtn.textContent = 'Sending Email Inquiry...';
-                    submitBtn.disabled = true;
-
-                    const formData = new FormData(form);
-                    const formJson = Object.fromEntries(formData.entries());
-
-                    if (formJson.botcheck) {
-                        console.warn('Honeypot anti-spam triggered. Aborting submission.');
-                        return;
-                    }
-
-                    const apiKey = (window.companyData && window.companyData.web3formsKey) ? window.companyData.web3formsKey : '4d0c3c98-6bd6-4751-88f0-353b9ad95f9c';
-
-                    fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            access_key: apiKey,
-                            subject: `New B2B Website Inquiry: ${formJson.product || 'General Inquiry'}`,
-                            from_name: 'IMM Food Innovators Website',
-                            ...formJson
-                        })
-                    })
-                        .then(res => res.json())
-                        .then(data => {
-                            submitBtn.textContent = origText;
-                            submitBtn.disabled = false;
-                            successMsg.innerHTML = `✓ Thank you! Your inquiry has been sent directly to info@immfoodinnovators.in.<br><a href="https://wa.me/919114403000?text=Hi%20IMM%20Food%20Innovators%2C%20I%20just%20submitted%20a%20website%20inquiry%20for%20${encodeURIComponent(formJson.product || 'products')}" target="_blank" style="display:inline-block; margin-top: 10px; background:#25D366; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-weight:700;">💬 Send Instant WhatsApp Copy to Sales (+91 9114403000)</a>`;
-                            successMsg.style.display = 'block';
-                            form.reset();
-                        })
-                        .catch(err => {
-                            console.error('Email Submission:', err);
-                            submitBtn.textContent = origText;
-                            submitBtn.disabled = false;
-                            successMsg.innerHTML = `✓ Inquiry Recorded! We will email you at ${escapeHtml(formJson.email || 'your email')}.<br><a href="https://wa.me/919114403000?text=Hi%20IMM%20Food%20Innovators%2C%20I%20just%20submitted%20a%20website%20inquiry" target="_blank" style="display:inline-block; margin-top: 10px; background:#25D366; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-weight:700;">💬 Send Instant WhatsApp Copy to Sales (+91 9114403000)</a>`;
-                            successMsg.style.display = 'block';
-                            form.reset();
-                        });
-                });
             }
         });
     </script>

@@ -187,8 +187,6 @@
       `<option value="${p.name}" ${p.name === productName ? 'selected' : ''}>${p.name}</option>`
     ).join('');
 
-    const apiKey = window.companyData ? window.companyData.web3formsKey : '4d0c3c98-6bd6-4751-88f0-353b9ad95f9c';
-
     openModal(`
       <div>
         <div class="section-badge">INQUIRE BULK PRODUCT</div>
@@ -229,51 +227,7 @@
       </div>
     `);
 
-    setTimeout(() => {
-      const modalForm = document.getElementById('modalQuoteForm');
-      const modalSuccess = document.getElementById('modalQuoteSuccess');
-      if (modalForm) {
-        modalForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const submitBtn = modalForm.querySelector('button[type="submit"]');
-          const origText = submitBtn.textContent;
-          submitBtn.textContent = 'Sending Email...';
-          submitBtn.disabled = true;
-
-          const formData = new FormData(modalForm);
-          const formJson = Object.fromEntries(formData.entries());
-
-          if (formJson.botcheck) {
-            console.warn('Honeypot anti-spam triggered. Aborting modal submission.');
-            return;
-          }
-
-          fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              access_key: apiKey,
-              subject: `Bulk Quote Request: ${formJson.product || 'Products'}`,
-              from_name: 'IMM Food Innovators Website',
-              ...formJson
-            })
-          })
-            .then(res => res.json())
-            .then(() => {
-              submitBtn.textContent = origText;
-              submitBtn.disabled = false;
-              if (modalSuccess) modalSuccess.style.display = 'block';
-              modalForm.reset();
-            })
-            .catch(() => {
-              submitBtn.textContent = origText;
-              submitBtn.disabled = false;
-              if (modalSuccess) modalSuccess.style.display = 'block';
-              modalForm.reset();
-            });
-        });
-      }
-    }, 100);
+    handleInquiryForm(document.getElementById('modalQuoteForm'), document.getElementById('modalQuoteSuccess'), 'Bulk Quote Request');
   };
 
   const certDetailsData = {
@@ -564,61 +518,81 @@
      6. CONTACT FORM SUBMISSION HANDLER
   ============================================================ */
   function initContactForm() {
-    const contactForm = document.getElementById('contactForm');
-    const successMessage = document.getElementById('successMessage');
-    if (!contactForm) return;
+    handleInquiryForm(document.getElementById('contactForm'), document.getElementById('successMessage'), 'New Homepage B2B Inquiry');
+    handleInquiryForm(document.getElementById('contactFormPage'), document.getElementById('contactPageSuccess'), 'New B2B Website Inquiry');
+  }
 
-    const apiKey = window.companyData ? window.companyData.web3formsKey : '4d0c3c98-6bd6-4751-88f0-353b9ad95f9c';
+  // Sends an inquiry. "Thank you" appears only when Web3Forms confirms it. If anything goes wrong,
+  // the visitor keeps what they typed and can try again or use WhatsApp or email.
+  function handleInquiryForm(form, box, subject) {
+    if (!form || !box) return;
+    const company = window.companyData || {};
+    const button = form.querySelector('button[type="submit"]');
+    const buttonText = button.textContent;
+    const email = company.email || 'info@immfoodinnovators.in';
+    const whatsapp = (text) => `https://wa.me/919114403000?text=${encodeURIComponent(text)}`;
+    const link = (href, text, color) => `<a href="${href.replace(/[&"'<>]/g, (c) => '&#' + c.charCodeAt(0) + ';')}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px 0; background:${color}; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-weight:700;">${text}</a>`;
 
-    contactForm.addEventListener('submit', function (e) {
+    function show(sent, html) {
+      box.innerHTML = html;
+      box.style.color = sent ? '#0A2E1D' : '#7F1D1D';
+      box.style.background = sent ? '#ECFDF5' : '#FEF2F2';
+      box.style.borderColor = sent ? '#A7F3D0' : '#FCA5A5';
+      box.style.display = 'block';
+      box.setAttribute('role', sent ? 'status' : 'alert');
+      box.tabIndex = -1;
+      box.style.setProperty('outline', 'none', 'important'); // the box itself is the signal; a red frame looks like an error
+      box.focus();
+    }
+
+    function showFailed(data) {
+      const text = ['Hi IMM Food Innovators, I have an inquiry from your website.',
+        data.product && `Product: ${data.product}`,
+        data.order_volume && `Volume: ${data.order_volume}`,
+        data.destination_port && `Destination: ${data.destination_port}`,
+        data.message,
+        [data.name, data.company].filter(Boolean).join(', ')].filter(Boolean).join('\n').slice(0, 1500);
+      show(false, `Sorry, we could not confirm that your inquiry was sent. Everything you typed is still here, so please try again, or contact us directly:<br>${link(whatsapp(text), 'Send on WhatsApp', '#0A7D40')}${link(`mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(text)}`, `Email ${email}`, '#0A2E1D')}`);
+    }
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const origText = submitBtn ? submitBtn.textContent : 'Submit Business Inquiry →';
-      if (submitBtn) {
-        submitBtn.textContent = 'Sending Email Inquiry...';
-        submitBtn.disabled = true;
-      }
+      if (button.disabled) return;
+      const data = Object.fromEntries(new FormData(form).entries());
+      box.style.display = 'none';
+      // Hidden anti-spam field: people never see it, so a tick means a robot (or a browser that filled it by mistake)
+      if (data.botcheck) { showFailed(data); return; }
 
-      const formData = new FormData(contactForm);
-      const formJson = Object.fromEntries(formData.entries());
-
-      if (formJson.botcheck) {
-        console.warn('Honeypot anti-spam triggered. Aborting homepage submission.');
-        return;
-      }
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: apiKey,
-          subject: `New Homepage B2B Inquiry: ${formJson.product || 'General'}`,
-          from_name: 'IMM Food Innovators Website',
-          ...formJson
-        })
-      })
-        .then(res => res.json())
-        .then(() => {
-          if (submitBtn) {
-            submitBtn.textContent = origText;
-            submitBtn.disabled = false;
-          }
-          if (successMessage) {
-            successMessage.innerHTML = `✓ Thank you! Your inquiry has been sent to info@immfoodinnovators.in.<br><a href="https://wa.me/919114403000?text=Hi%20IMM%20Food%20Innovators%2C%20I%20just%20submitted%20a%20website%20inquiry%20for%20${encodeURIComponent(formJson.product || 'products')}" target="_blank" style="display:inline-block; margin-top: 10px; background:#25D366; color:#fff; padding:8px 16px; border-radius:50px; text-decoration:none; font-weight:700;">💬 Send Instant WhatsApp Copy to Sales (+91 9114403000)</a>`;
-            successMessage.style.display = 'block';
-          }
-          contactForm.reset();
-        })
-        .catch(() => {
-          if (submitBtn) {
-            submitBtn.textContent = origText;
-            submitBtn.disabled = false;
-          }
-          if (successMessage) {
-            successMessage.innerHTML = `✓ Inquiry Recorded! We will contact you at ${String(formJson.email || 'your email').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')}.`;
-            successMessage.style.display = 'block';
-          }
+      button.textContent = 'Sending...';
+      button.disabled = true;
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      let sent = false;
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: company.web3formsKey || '4d0c3c98-6bd6-4751-88f0-353b9ad95f9c',
+            subject: `${subject}: ${data.product || 'General'}`,
+            from_name: 'IMM Food Innovators Website',
+            ...data
+          }),
+          signal: stop.signal
         });
+        const answer = await res.json();
+        sent = res.ok && answer.success === true;
+        if (!sent) console.error('Inquiry not accepted:', res.status, answer.message);
+      } catch (err) {
+        console.error('Inquiry not sent:', err);
+      }
+      clearTimeout(timer);
+      button.textContent = buttonText;
+      button.disabled = false;
+
+      if (!sent) { showFailed(data); return; }
+      form.reset();
+      show(true, `✓ Thank you! Your inquiry has been sent to ${email}.<br>${link(whatsapp(`Hi IMM Food Innovators, I just submitted a website inquiry for ${data.product || 'products'}`), 'Also message Sales on WhatsApp', '#0A7D40')}`);
     });
   }
 
