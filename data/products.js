@@ -4,6 +4,7 @@
  * TO ADD A NEW PRODUCT:
  * Simply copy one product object below, paste it at the end of the array,
  * update the id, name, category, image, description, and details specs.
+ * Then run: node tools/update-product-text.js (writes the products into products.html for search engines).
  */
 
 const B2B_CATEGORIES = [

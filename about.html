@@ -34,8 +34,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=31.0">
-    <link rel="stylesheet" href="css/components.css?v=31.0">
+    <link rel="stylesheet" href="css/style.css?v=32.0">
+    <link rel="stylesheet" href="css/components.css?v=32.0">
     <link rel="stylesheet" href="css/responsive.css?v=31.0">
 
     <!-- Open Graph / Facebook -->
@@ -106,6 +106,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- Scroll Progress Indicator -->
     <div id="scroll-progress"></div>
 
@@ -146,15 +147,15 @@
                     <li class="nav-cta-item"><a href="contact.html" class="nav-cta-btn">Request Quote →</a></li>
                 </ul>
             </nav>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navMenu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
 
         <!-- BREADCRUMB NAVIGATION -->
         <div class="breadcrumb-container" style="background: var(--bg-linen); border-bottom: 1px solid rgba(0,0,0,0.06); padding: 0.5rem 0;">
@@ -213,15 +214,15 @@
             <div class="container" style="width: 100%; min-width: 0; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
                 <div style="display: flex; justify-content: flex-start; justify-content: safe center; align-items: center; gap: 0.75rem; overflow-x: auto; padding: 0.5rem 0; scrollbar-width: none;">
                     <a href="#pillar-farming" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 50px; background: rgba(10, 46, 29, 0.06); color: var(--primary-dark); font-weight: 700; font-size: 0.8rem; text-decoration: none; white-space: nowrap; transition: all 0.2s ease;">
-                        <span style="background: var(--primary-dark); color: var(--accent-gold); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">1</span>
+                        <span style="background: var(--primary-dark); color: var(--accent-gold-light); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">1</span>
                         ~250 Acres Contract Farming
                     </a>
                     <a href="#pillar-dehydration" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 50px; background: rgba(10, 46, 29, 0.06); color: var(--primary-dark); font-weight: 700; font-size: 0.8rem; text-decoration: none; white-space: nowrap; transition: all 0.2s ease;">
-                        <span style="background: var(--primary-dark); color: var(--accent-gold); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">2</span>
+                        <span style="background: var(--primary-dark); color: var(--accent-gold-light); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">2</span>
                         Low-Temp Dehydration Tech
                     </a>
                     <a href="#pillar-b2b" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 50px; background: rgba(10, 46, 29, 0.06); color: var(--primary-dark); font-weight: 700; font-size: 0.8rem; text-decoration: none; white-space: nowrap; transition: all 0.2s ease;">
-                        <span style="background: var(--primary-dark); color: var(--accent-gold); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">3</span>
+                        <span style="background: var(--primary-dark); color: var(--accent-gold-light); width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800;">3</span>
                         Global B2B & Contract Mfg
                     </a>
                 </div>
@@ -234,7 +235,7 @@
         <section id="pillar-farming" style="padding: 4.5rem 0; background: var(--bg-linen); border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05);">
             <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
                 <div style="margin-bottom: 2.5rem;">
-                    <span style="background: var(--primary-dark); color: var(--accent-gold); padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
+                    <span style="background: var(--primary-dark); color: var(--accent-gold-light); padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
                         PILLAR 01 • DIRECT AGRICULTURAL ORIGIN
                     </span>
                     <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--primary-dark); line-height: 1.25; margin: 0;">
@@ -325,7 +326,7 @@
         <section id="pillar-dehydration" style="padding: 4.5rem 0; background: #FFFFFF;">
             <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
                 <div style="margin-bottom: 2.5rem;">
-                    <span style="background: var(--accent-gold); color: var(--primary-dark); padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
+                    <span style="background: var(--accent-gold); color: #153E18; padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
                         PILLAR 02 • THERMAL PRESERVATION SCIENCE
                     </span>
                     <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--primary-dark); line-height: 1.25; margin: 0;">
@@ -413,7 +414,7 @@
                         Technical Comparison: Low-Temp Dehydration vs Spray Drying vs Solar Drying
                     </h3>
 
-                    <div style="overflow-x: auto;">
+                    <div style="overflow-x: auto;" tabindex="0" role="region" aria-label="Technical comparison table">
                         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
                             <thead>
                                 <tr style="background: var(--primary-dark); color: #FFFFFF;">
@@ -462,7 +463,7 @@
         <section id="pillar-b2b" style="padding: 4.5rem 0; background: var(--bg-linen); border-top: 1px solid rgba(0,0,0,0.05);">
             <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
                 <div style="margin-bottom: 2.5rem;">
-                    <span style="background: var(--primary-dark); color: var(--accent-gold); padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
+                    <span style="background: var(--primary-dark); color: var(--accent-gold-light); padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-bottom: 0.75rem;">
                         PILLAR 03 • INDUSTRIAL SCALABILITY & PRIVATE LABEL
                     </span>
                     <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--primary-dark); line-height: 1.25; margin: 0;">
@@ -565,7 +566,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
                     <!-- STEP 1 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             01
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">Harvest & Farm Audit</h3>
@@ -576,7 +577,7 @@
 
                     <!-- STEP 2 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             02
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">Washing & Sorting</h3>
@@ -587,7 +588,7 @@
 
                     <!-- STEP 3 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             03
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">Low-Temp Dehydration</h3>
@@ -598,7 +599,7 @@
 
                     <!-- STEP 4 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             04
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">Hygienic Fine Milling</h3>
@@ -609,7 +610,7 @@
 
                     <!-- STEP 5 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             05
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">NABL Lab Clearance</h3>
@@ -620,7 +621,7 @@
 
                     <!-- STEP 6 -->
                     <div style="background: var(--bg-linen); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: 1.75rem 1.5rem; position: relative;">
-                        <div style="background: var(--primary-dark); color: var(--accent-gold); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
+                        <div style="background: var(--primary-dark); color: var(--accent-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; margin-bottom: 1rem;">
                             06
                         </div>
                         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem;">Moisture-Barrier Dispatch</h3>
@@ -838,7 +839,7 @@
 
     <!-- Global JS Files & Floating WhatsApp Button -->
     <script src="data/company.js?v=31.1"></script>
-    <script src="js/main.js?v=31.1"></script>
+    <script src="js/main.js?v=32.0"></script>
 <a href="https://wa.me/919114403000?text=Hi%20IMM%20Food%20Innovators%2C%20I%20am%20interested%20in%20bulk%20purchasing%2Fexport%20specifications"
    target="_blank" rel="noopener noreferrer" aria-label="Chat with Export Sales on WhatsApp"
    style="position:fixed;bottom:25px;right:25px;z-index:9999;background:#25D366;color:#FFFFFF;

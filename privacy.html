@@ -21,8 +21,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=31.0">
-    <link rel="stylesheet" href="css/components.css?v=31.0">
+    <link rel="stylesheet" href="css/style.css?v=32.0">
+    <link rel="stylesheet" href="css/components.css?v=32.0">
     <link rel="stylesheet" href="css/responsive.css?v=31.0">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="IMM Food Innovators LLP">
@@ -33,6 +33,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div id="scroll-progress"></div>
 
     <header id="header">
@@ -77,11 +78,11 @@
                 </ul>
 
             </nav>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navMenu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </header>
 
@@ -93,7 +94,7 @@
         </div>
     </section>
 
-    <main style="padding: 2rem 0 4rem 0; background: var(--bg-linen);">
+    <main id="main" tabindex="-1" style="padding: 2rem 0 4rem 0; background: var(--bg-linen);">
         <div style="max-width: 860px; margin: 0 auto; padding: 0 1.25rem;">
             <div class="legal-content" style="background: #FFFFFF; border-radius: var(--radius-md); padding: 2.25rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
                 <h2 style="font-size: 1.25rem; color: var(--primary-dark); margin: 0 0 0.6rem 0;">1. Who we are</h2>
@@ -181,7 +182,7 @@
 </a>
 
     <script src="data/company.js?v=31.1"></script>
-    <script src="js/main.js?v=31.1"></script>
+    <script src="js/main.js?v=32.0"></script>
 
 </body>
 

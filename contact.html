@@ -33,8 +33,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=31.0">
-    <link rel="stylesheet" href="css/components.css?v=31.0">
+    <link rel="stylesheet" href="css/style.css?v=32.0">
+    <link rel="stylesheet" href="css/components.css?v=32.0">
     <link rel="stylesheet" href="css/responsive.css?v=31.0">
 
     <!-- Open Graph / Facebook -->
@@ -117,6 +117,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div id="scroll-progress"></div>
 
 
@@ -164,11 +165,11 @@
                 </ul>
 
             </nav>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navMenu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </header>
 
@@ -184,7 +185,7 @@
     </section>
 
     <!-- MAIN CONTACT CONTENT -->
-    <main style="padding: 1.75rem 0 4rem 0; background: var(--bg-section-contact);">
+    <main id="main" tabindex="-1" style="padding: 1.75rem 0 4rem 0; background: var(--bg-section-contact);">
         <div class="contact-container">
             <div class="contact-grid">
                 <!-- LEFT COLUMN: INQUIRY FORM -->
@@ -423,7 +424,7 @@
 
     <script src="data/company.js?v=31.1"></script>
     <script src="data/products.js?v=31.0"></script>
-    <script src="js/main.js?v=31.1"></script>
+    <script src="js/main.js?v=32.0"></script>
     <script>
         const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         document.addEventListener('DOMContentLoaded', () => {

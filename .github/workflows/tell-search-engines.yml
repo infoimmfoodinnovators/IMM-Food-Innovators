@@ -1,0 +1,35 @@
+# After each publish, tells Bing and the other IndexNow search engines which pages changed.
+# Google does not use IndexNow. The key is public by design: it matches the file of the same name on the website.
+name: Tell search engines
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'data/*.js']
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: www.immfoodinnovators.in
+      KEY: 4e1caca263f51c14ea859a5adb702697
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send the changed pages
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || BEFORE=HEAD~1
+          changed=$(git diff --name-only --diff-filter=d "$BEFORE" HEAD)
+          pages=$(printf '%s\n' "$changed" | sed -e 's#^data/products\.js$#products.html#' -e 's#^data/blogs\.js$#blogs.html#' | grep -E '^[^/]+\.html$' | grep -vxE '404\.html' | sort -u || true)
+          urls=$(printf '%s\n' "$pages" | sed -e '/^$/d' -e 's#^index\.html$##' -e "s#^#https://$SITE/#")
+          [ -n "$pages" ] || { echo "No pages changed"; exit 0; }
+          sleep 60 # let the website publish first
+          jq -n --arg host "$SITE" --arg key "$KEY" --arg urls "$urls" '{host: $host, key: $key, urlList: ($urls | split("\n"))}' > message.json
+          cat message.json
+          curl --fail-with-body -sS -m 30 -w '\nAnswer: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @message.json https://api.indexnow.org/indexnow

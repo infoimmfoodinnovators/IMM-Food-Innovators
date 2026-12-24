@@ -57,7 +57,7 @@
       imgElem.src = blog.image;
       imgElem.alt = blog.title;
     }
-    if (contentElem) contentElem.innerHTML = blog.content;
+    if (contentElem) contentElem.innerHTML = blog.content.replace(/<h3/g, '<h3 aria-level="2"'); // article sections sit directly under the title
 
     document.title = `${blog.metaTitle || blog.title} | IMM Food Innovators LLP`;
     if (blog.metaDescription) {

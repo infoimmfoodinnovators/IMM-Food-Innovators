@@ -113,7 +113,7 @@ const blogsData = [
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
           <a href="tel:+919114403000" class="btn-primary" style="padding: 10px 18px; font-size: 0.88rem; text-decoration: none;"><i class="fa-solid fa-phone" style="margin-right: 6px;"></i> +91 91144 03000</a>
-          <a href="https://wa.me/919170625050" target="_blank" rel="noopener noreferrer" style="padding: 10px 18px; font-size: 0.88rem; background: #25D366; color: white; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;"><i class="fa-brands fa-whatsapp" style="margin-right: 6px;"></i> WhatsApp +91 91706 25050</a>
+          <a href="https://wa.me/919170625050" target="_blank" rel="noopener noreferrer" style="padding: 10px 18px; font-size: 0.88rem; background: #0A7D40; color: white; border-radius: var(--radius-sm); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;"><i class="fa-brands fa-whatsapp" style="margin-right: 6px;"></i> WhatsApp +91 91706 25050</a>
           <a href="mailto:info@immfoodinnovators.in" style="color: #92400E; font-weight: 700; text-decoration: underline; font-size: 0.9rem;"><i class="fa-regular fa-envelope" style="margin-right: 4px;"></i> info@immfoodinnovators.in</a>
         </div>
       </div>

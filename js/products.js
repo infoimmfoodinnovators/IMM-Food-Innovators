@@ -7,31 +7,33 @@
 (function () {
   'use strict';
 
+  const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
   /* Render Short B2B Product Card HTML */
   function renderProductCard(p) {
     const heroBadgeHtml = p.isHero ? `<span class="product-hero-badge">★ FLAGSHIP</span>` : '';
-    const specHtml = p.spec ? `<div class="product-card-spec" style="font-size: 0.74rem; font-weight: 600; color: #047857; background: #ECFDF5; padding: 4px 10px; border-radius: 6px; border: 1px solid #A7F3D0; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box;"><span style="font-size: 0.78rem;">⚡</span> <span style="overflow: hidden; text-overflow: ellipsis;">${p.spec}</span></div>` : '';
-    const descHtml = p.description ? `<p class="product-desc" style="font-size: 0.83rem; color: #475569; line-height: 1.45; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left;">${p.description}</p>` : '';
+    const specHtml = p.spec ? `<div class="product-card-spec" style="font-size: 0.74rem; font-weight: 600; color: #047857; background: #ECFDF5; padding: 4px 10px; border-radius: 6px; border: 1px solid #A7F3D0; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box;"><span style="font-size: 0.78rem;">⚡</span> <span style="overflow: hidden; text-overflow: ellipsis;">${esc(p.spec)}</span></div>` : '';
+    const descHtml = p.description ? `<p class="product-desc" style="font-size: 0.83rem; color: #475569; line-height: 1.45; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: left;">${esc(p.description)}</p>` : '';
 
     const safeImgSrc = encodeURI(p.image);
     const escapedName = p.name.replace(/'/g, "\\'");
 
     return `
-      <div class="product-card b2b-card compact-card" onclick="openSpecModal('${escapedName}')" data-category="${p.category}" style="cursor: pointer;">
+      <div class="product-card b2b-card compact-card" onclick="openSpecModal('${escapedName}')" data-category="${esc(p.category)}" style="cursor: pointer;">
         <div class="product-img-wrap">
           <div class="product-card-top-badges">
-            <span class="product-category-badge">${p.category}</span>
+            <span class="product-category-badge">${esc(p.category)}</span>
             ${heroBadgeHtml}
           </div>
-          <img src="${safeImgSrc}" alt="${p.name} - Dehydrated Powder Manufacturer IMM Food Innovators" decoding="async" onerror="this.onerror=null;this.src='images/powders/Banana%20Powder.webp';">
+          <img src="${safeImgSrc}" alt="${p.name} - Dehydrated Powder Manufacturer IMM Food Innovators" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/powders/Banana%20Powder.webp';">
         </div>
         <div class="product-body">
           <h3 class="product-title" style="text-align: left; font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin: 0 0 6px 0;">${p.name}</h3>
           ${specHtml}
           ${descHtml}
           <div class="product-action-bar" style="margin-top: auto; padding-top: 4px;">
-            <button type="button" class="btn-primary-card" style="width: 100%; cursor: pointer;" onclick="event.stopPropagation(); openSpecModal('${escapedName}');">
-              <span>📄 View Details & Specs</span>
+            <button type="button" class="btn-primary-card" aria-label="View Details &amp; Specs: ${esc(p.name)}" style="width: 100%; cursor: pointer;" onclick="event.stopPropagation(); openSpecModal('${escapedName}');">
+              <span>📄 View Details &amp; Specs</span>
               <span class="arrow">→</span>
             </button>
           </div>
@@ -39,6 +41,7 @@
       </div>
     `;
   }
+  window.renderProductCard = renderProductCard; // also used by tools/update-product-text.js
 
   /* Print / Save the open Technical Data Sheet as PDF (browser print dialog) */
   window.printTDS = function () {
@@ -308,7 +311,7 @@
       });
     }
 
-    if (mainGrid) {
+    if (mainGrid && !mainGrid.querySelector('.product-card')) {
       const featured = productsData.slice(0, 8);
       mainGrid.innerHTML = featured.map(p => renderProductCard(p)).join('');
     }
@@ -325,11 +328,13 @@
         const isActive = activeCategory === cat.label;
         return `
           <li class="b2b-category-item ${isActive ? 'active' : ''}" data-cat="${cat.label}">
-            <span class="cat-label-wrap">
-              <span class="cat-icon">${cat.icon}</span>
-              <span>${cat.label}</span>
-            </span>
-            <span class="cat-badge">${count}</span>
+            <button type="button" class="cat-btn" aria-pressed="${isActive}">
+              <span class="cat-label-wrap">
+                <span class="cat-icon" aria-hidden="true">${cat.icon}</span>
+                <span>${cat.label}</span>
+              </span>
+              <span class="cat-badge">${count}</span>
+            </button>
           </li>
         `;
       }).join('');
@@ -339,6 +344,7 @@
         item.addEventListener('click', () => {
           activeCategory = item.getAttribute('data-cat');
           renderCategorySidebar();
+          categoryNavList.querySelector('.active .cat-btn')?.focus({ preventScroll: true });
           updateFullGrid();
         });
       });
@@ -381,7 +387,8 @@
     }
 
     renderCategorySidebar();
-    updateFullGrid();
+    // The page already holds all products in its own text, so only redraw them for a category or search link
+    if (activeCategory !== 'All Products' || searchQuery || !fullGrid?.querySelector('.product-card')) updateFullGrid();
   }
 
   window.addEventListener('DOMContentLoaded', () => {

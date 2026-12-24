@@ -94,6 +94,8 @@
   /* ============================================================
      3. MODAL DIALOG CONTROLLER (SPECS, QUOTE, CERTIFICATES)
   ============================================================ */
+  let returnFocusTo = null; // what opened the window, so closing it returns there
+
   function getOrCreateModal() {
     let overlay = document.getElementById('modalOverlay');
     let body = document.getElementById('modalBody');
@@ -115,6 +117,7 @@
     }
 
     if (closeBtn && !closeBtn.hasAttribute('data-bound')) {
+      closeBtn.setAttribute('aria-label', 'Close');
       closeBtn.setAttribute('data-bound', 'true');
       closeBtn.addEventListener('click', closeModal);
     }
@@ -133,20 +136,47 @@
     const { overlay, body } = getOrCreateModal();
     if (!overlay || !body) return;
     body.innerHTML = contentHtml;
+    const container = overlay.querySelector('.modal-container');
+    if (!overlay.classList.contains('active')) returnFocusTo = document.activeElement;
     overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+    if (container) {
+      const heading = body.querySelector('h2, h3');
+      container.setAttribute('role', 'dialog');
+      container.setAttribute('aria-modal', 'true');
+      container.setAttribute('aria-label', heading ? heading.textContent.trim() : 'Details');
+      container.tabIndex = -1;
+      container.focus({ preventScroll: true });
+    }
   }
 
   function closeModal() {
     const overlay = document.getElementById('modalOverlay');
-    if (!overlay) return;
+    if (!overlay || !overlay.classList.contains('active')) return;
     overlay.classList.remove('active');
     document.body.style.overflow = '';
     const container = overlay.querySelector('.modal-container');
     if (container) {
       container.classList.remove('cert-modal-box');
     }
+    if (returnFocusTo && returnFocusTo.isConnected) returnFocusTo.focus({ preventScroll: true });
+    returnFocusTo = null;
   }
+
+  // Escape closes an open window, and Tab stays inside it
+  document.addEventListener('keydown', (e) => {
+    const overlay = document.getElementById('modalOverlay');
+    if (!overlay || !overlay.classList.contains('active') || document.getElementById('certFullView')) return;
+    if (e.key === 'Escape') return closeModal();
+    if (e.key !== 'Tab') return;
+    const stops = [...overlay.querySelectorAll('a[href], button, input, select, textarea')].filter(el => !el.disabled && el.tabIndex >= 0 && el.offsetParent);
+    if (!stops.length) return;
+    const first = stops[0], last = stops[stops.length - 1], at = document.activeElement;
+    if (!overlay.contains(at) || (e.shiftKey ? at === first || !stops.includes(at) : at === last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
 
   window.openModal = openModal;
   window.closeModal = closeModal;
@@ -376,6 +406,16 @@
     certElements.forEach(el => {
       el.removeEventListener('click', handleCertClick);
       el.addEventListener('click', handleCertClick);
+      if (!el.matches('a, button') && (el.dataset.certKey || el.dataset.certSrc) && !el.hasAttribute('role')) {
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'View certificate: ' + (el.dataset.certName || el.textContent.trim()));
+        el.tabIndex = 0;
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          el.click();
+        });
+      }
     });
   }
 
@@ -470,25 +510,29 @@
     });
 
     if (hamburger && navMenu) {
+      const setMenu = (open) => {
+        navMenu.classList.toggle('active', open);
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+      };
+
       hamburger.addEventListener('click', (e) => {
         e.stopPropagation();
-        navMenu.classList.toggle('active');
-        hamburger.classList.toggle('open');
+        setMenu(!navMenu.classList.contains('active'));
       });
 
       // Close menu when tapping anywhere outside
       document.addEventListener('click', (e) => {
         if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-          navMenu.classList.remove('active');
-          hamburger.classList.remove('open');
+          setMenu(false);
         }
       });
 
       // Close menu on Escape key
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-          navMenu.classList.remove('active');
-          hamburger.classList.remove('open');
+          setMenu(false);
+          hamburger.focus();
         }
       });
 
@@ -498,8 +542,7 @@
           if (l.parentElement.classList.contains('dropdown') && l.nextElementSibling && l.nextElementSibling.classList.contains('dropdown-menu')) {
             return;
           }
-          navMenu.classList.remove('active');
-          hamburger.classList.remove('open');
+          setMenu(false);
         });
       });
     }
@@ -510,7 +553,7 @@
         link.addEventListener('click', (e) => {
           if (window.innerWidth <= 768) {
             e.preventDefault();
-            dp.classList.toggle('mobile-open');
+            link.setAttribute('aria-expanded', String(dp.classList.toggle('mobile-open')));
           }
         });
       }

@@ -45,8 +45,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=31.0">
-    <link rel="stylesheet" href="css/components.css?v=31.0">
+    <link rel="stylesheet" href="css/style.css?v=32.0">
+    <link rel="stylesheet" href="css/components.css?v=32.0">
     <link rel="stylesheet" href="css/responsive.css?v=31.0">
 
     <!-- Open Graph / Facebook -->
@@ -112,6 +112,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div id="scroll-progress"></div>
 
 
@@ -154,16 +155,16 @@
                 </ul>
 
             </nav>
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navMenu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </header>
 
     <!-- FULL PAGE ARTICLE SECTION -->
-    <main style="padding: 1.75rem 0 4rem 0; background: var(--bg-alt);">
+    <main id="main" tabindex="-1" style="padding: 1.75rem 0 4rem 0; background: var(--bg-alt);">
         <div class="container" style="max-width: 880px; margin: 0 auto; padding: 0 1.25rem;">
             <div style="margin-bottom: 1.5rem;">
                 <a href="blogs.html" class="btn-secondary" style="padding: 10px 22px; font-size: var(--font-size-sm);">← Back to All Articles</a>
@@ -257,10 +258,10 @@
 
     <script src="data/company.js?v=31.1"></script>
     <script src="data/products.js?v=31.0"></script>
-    <script src="data/blogs.js?v=31.0"></script>
-    <script src="js/main.js?v=31.1"></script>
-    <script src="js/products.js?v=31.0"></script>
-    <script src="js/blogs.js?v=31.0"></script>
+    <script src="data/blogs.js?v=32.0"></script>
+    <script src="js/main.js?v=32.0"></script>
+    <script src="js/products.js?v=32.0"></script>
+    <script src="js/blogs.js?v=32.0"></script>
 <a href="https://wa.me/919114403000?text=Hi%20IMM%20Food%20Innovators%2C%20I%20am%20interested%20in%20bulk%20purchasing%2Fexport%20specifications"
    target="_blank" rel="noopener noreferrer" aria-label="Chat with Export Sales on WhatsApp"
    style="position:fixed;bottom:25px;right:25px;z-index:9999;background:#25D366;color:#FFFFFF;
