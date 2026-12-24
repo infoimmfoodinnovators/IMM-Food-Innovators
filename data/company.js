@@ -29,7 +29,7 @@ const companyData = {
     facebook: "https://www.facebook.com/profile.php?id=61581102029221",
     instagram: "https://www.instagram.com/imm_food_innovators",
     whatsapp: "https://wa.me/919114403000",
-    linkedin: "https://www.linkedin.com/company/138713943/admin/page-posts/published/"
+    linkedin: "https://www.linkedin.com/company/immfoodinnovators/"
   },
   web3formsKey: "4d0c3c98-6bd6-4751-88f0-353b9ad95f9c"
 };
